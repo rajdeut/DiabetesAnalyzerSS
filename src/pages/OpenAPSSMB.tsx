@@ -62,6 +62,9 @@ type HourlySmbOutcome = {
 const OpenAPSSMB = () => {
   const { data, loading, error } = useNightscout();
   const { selectedTherapyAlgorithm } = useInsulinPump();
+  const platformLabel = selectedTherapyAlgorithm === 'loop' ? 'Loop' : 'OpenAPS / AAPS';
+  const dosingModeLabel = selectedTherapyAlgorithm === 'loop' ? 'Automated Dosing' : 'SMB';
+  const dosingModeLowerLabel = selectedTherapyAlgorithm === 'loop' ? 'automated dosing' : 'SMB';
   const { formatGlucoseValue, convertToCurrentUnit } = useGlucoseFormatting();
   const [smbEvents, setSmbEvents] = useState<SMBEvent[]>([]);
   const [_smbStats, setSmbStats] = useState<SMBStats | null>(null);
@@ -634,10 +637,6 @@ const OpenAPSSMB = () => {
     { value: 1440, label: '2 Months' },
     { value: 2160, label: '3 Months' }
   ];
-
-  const platformLabel = selectedTherapyAlgorithm === 'loop' ? 'Loop' : 'OpenAPS / AAPS';
-  const dosingModeLabel = selectedTherapyAlgorithm === 'loop' ? 'Automated Dosing' : 'SMB';
-  const dosingModeLowerLabel = selectedTherapyAlgorithm === 'loop' ? 'automated dosing' : 'SMB';
 
   const handleTimeWindowChange = (hours: number) => {
     setTimeWindow(hours);
