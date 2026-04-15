@@ -1726,7 +1726,9 @@ const Settings = () => {
                     <li>Open the page for <strong>Authentication</strong> / <strong>API Access</strong> / <strong>Tokens</strong> (names vary by host)</li>
                     <li>Create a new <strong>subject</strong> (or user) and generate a <strong>Bearer token</strong></li>
                     <li>Grant these permissions (read-only): <strong>api:entries:read</strong>, <strong>api:treatments:read</strong>, <strong>api:profile:read</strong>, <strong>api:devicestatus:read</strong></li>
-                    <li>Copy the generated token value and paste it here</li>
+                    <li>Copy the generated token</li>
+                    <li>Visit https://[your-site-name]/api/v2/authorization/request/[YOUR_ACCESS_TOKEN]</li>
+                    <li>Copy the shown "token" value and paste above as the Bearer Token</li>
                   </ol>
                   <div className="mt-3 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-md border border-blue-200 dark:border-blue-800">
                     <p className="text-blue-700 dark:text-blue-300 font-medium">⚠️ Important for API v3:</p>

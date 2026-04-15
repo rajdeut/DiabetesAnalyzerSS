@@ -26,6 +26,17 @@ import {
   TimeoutError,
   isNightscoutError
 } from '../utils/nightscoutErrors';
+import { makeDirectRequest } from './nightscoutDirectService';
+
+// When VITE_NIGHTSCOUT_DIRECT is truthy the app bypasses the Supabase edge
+// function proxy and talks to Nightscout directly from the browser. In that
+// mode the Supabase env vars are not required.
+const isNightscoutDirectEnabled = (): boolean => {
+  const raw = import.meta.env.VITE_NIGHTSCOUT_DIRECT;
+  if (raw == null) return false;
+  const v = String(raw).trim().toLowerCase();
+  return v === '1' || v === 'true' || v === 'yes' || v === 'on';
+};
 
 const MAX_RETRIES = 5;
 const INITIAL_RETRY_DELAY = 2000; // Initial delay in milliseconds
@@ -272,6 +283,21 @@ const makeProxyRequest = async (
   if (signal?.aborted) {
     debugLog('Request aborted before starting:', signal.reason);
     return null;
+  }
+
+  // Direct mode bypasses the Supabase edge function entirely — Supabase env
+  // vars are not validated here, and the browser calls Nightscout directly.
+  if (isNightscoutDirectEnabled()) {
+    return makeDirectRequest(
+      nightscoutUrl,
+      path,
+      token,
+      signal,
+      apiVersion,
+      authMethod,
+      requestMethod,
+      requestBody
+    );
   }
 
   try {
